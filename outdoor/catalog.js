@@ -45,21 +45,18 @@
   document.querySelectorAll('.fact button').forEach((button, index) => {
     const model = models.find(item => item.code === button.dataset.select)
     frames[index].src = '../assets/' + model.photos[button.dataset.photo || 'ready'][0]
-    button.firstChild.textContent = model.name + ' '
+    button.textContent = model.name
   })
 
   const cards = $('.products')
   cards.innerHTML = models.map((model, index) => `
     <article aria-labelledby="model-${model.code}" data-reveal style="--delay:${index * 115}ms">
       <div class="stage"><img class="photo" loading="lazy" alt=""></div>
-      <span class="number mono" aria-hidden="true">(0${index + 1})</span>
       <div class="copy">
         <h3 id="model-${model.code}">${encode(model.name)}</h3>
-        <p class="mono">До ${encode(model.capacity)} шампуров · ${encode(model.weight)}</p>
+        <p class="highlights">До ${encode(model.capacity)} шампуров · ${encode(model.weight)}</p>
         <p>${encode(model.summary)}</p>
-        <button data-select="${model.code}" aria-label="Подробнее о модели ${encode(model.name)}">
-          Подробнее <span class="circle"><svg aria-hidden="true"><use href="#plus"/></svg></span>
-        </button>
+        <button class="pill" data-select="${model.code}" aria-label="Подробнее о модели ${encode(model.name)}">Подробнее</button>
       </div>
     </article>`).join('')
 
