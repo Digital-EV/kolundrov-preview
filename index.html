@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Складные мангалы KOLUNDROV — выбор и сравнение моделей</title>
+  <meta name="description" content="Сравните складные мангалы KOLUNDROV по вместимости, весу и габаритам для перевозки. Посмотрите фото в работе и подберите свою модель.">
+  <link rel="icon" href="assets/favicon.webp" type="image/webp">
+  <link rel="preload" href="assets/kolundrov-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/bebas-neue-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="questions.css">
+  <script src="config.js" defer></script>
+  <script src="models.js" defer></script>
+  <script src="metrics.js" defer></script>
+  <script src="questions.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="hero" id="top">
+    <picture>
+      <source media="(max-width: 680px)" srcset="assets/hero-mobile.webp">
+      <img class="sunset" src="assets/hero.webp" alt="Шашлык на мангале у горного озера на закате" fetchpriority="high">
+    </picture>
+    <div class="shell">
+      <div class="masthead">
+        <img class="logo" src="assets/logo.png" alt="KOLUNDROV" width="450" height="121">
+        <nav aria-label="Разделы">
+          <a href="#models">Модели</a>
+          <button type="button" data-compare>Сравнение</button>
+          <a href="#faq">Вопросы и ответы</a>
+        </nav>
+        <button type="button" class="action ask" data-ask="">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5c0 4.6-3.9 8.3-8.8 8.3a9.8 9.8 0 0 1-4-.9L3 20.3l1.3-4.4a8 8 0 0 1-1.4-4.4c0-4.6 3.9-8.3 8.8-8.3s8.8 3.7 8.8 8.3Z"/><path d="M8 11.6h.1m3.7 0h.1m3.7 0h.1" stroke-width="2.4"/></svg>
+          Задать вопрос
+        </button>
+      </div>
+      <div class="intro">
+        <h1>Складные<br>мангалы</h1>
+        <p>Три модели для&nbsp;отдыха за&nbsp;городом.<br>Из&nbsp;кейса в&nbsp;мангал за&nbsp;<span id="assembly"></span>.</p>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="shell lineup" id="models" aria-labelledby="models-title" tabindex="-1">
+      <div class="lineup-tools">
+        <h2 id="models-title">Выберите модель</h2>
+        <div class="views" role="group" aria-label="Фотографии всех моделей"></div>
+      </div>
+      <div class="products"></div>
+      <button type="button" class="action primary" data-compare>Сравнить модели</button>
+    </section>
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="shell">
+        <h2 id="faq-title">Вопросы и ответы</h2>
+        <div>
+          <details>
+            <summary>Как понять, поместится ли мангал в багажник?</summary>
+            <p>Измерьте свободное место между вещами и ширину проёма. Сверьте их со строкой «Для перевозки» в сравнении. Это размеры сложенного мангала. Оставьте немного места для чехла.</p>
+          </details>
+          <details>
+            <summary>Можно ли готовить сидя?</summary>
+            <p>У моделей с двумя значениями высоты ножки можно сложить до нижнего положения. Оно подходит для готовки сидя. Если в строке «В сборе» указана одна высота, ножки фиксированные.</p>
+          </details>
+          <details>
+            <summary>Шампуры входят в комплект?</summary>
+            <p id="accessories"></p>
+          </details>
+          <details>
+            <summary>Из какой стали сделаны мангалы?</summary>
+            <p id="material"></p>
+          </details>
+        </div>
+        <button type="button" class="action secondary" data-ask="">Задать вопрос</button>
+      </div>
+    </section>
+  </main>
+  <dialog id="comparison" class="panel" aria-labelledby="compare-title">
+    <div class="panel-head">
+      <h2 id="compare-title">Сравнение моделей</h2>
+      <button type="button" class="close" aria-label="Закрыть сравнение" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div class="panel-content"></div>
+  </dialog>
+  <dialog id="details" class="panel" aria-labelledby="details-title">
+    <div class="panel-head">
+      <h2 id="details-title"></h2>
+      <button type="button" class="close" aria-label="Закрыть карточку" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div class="panel-content"></div>
+    <div class="purchase"></div>
+  </dialog>
+  <footer class="shell">
+    <a href="#top" aria-label="KOLUNDROV, в начало страницы"><img src="assets/logo.png" alt="KOLUNDROV" width="150" height="40"></a>
+    <span id="demo">Заказ оформляется в магазине производителя</span>
+  </footer>
+</body>
+</html>
