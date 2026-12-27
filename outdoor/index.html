@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ed">
+  <title>Складные мангалы KOLUNDROV — на природу</title>
+  <meta name="description" content="Складень, Дипломат или Дипломат Профи? Посмотрите мангалы KOLUNDROV в работе и сравните их по вместимости, весу и размеру в сложенном виде.">
+  <link rel="icon" href="../assets/favicon.webp" type="image/webp">
+  <link rel="preload" href="images/fire.webp" as="image">
+  <link rel="stylesheet" href="../questions.css">
+  <link rel="stylesheet" href="outdoor.css">
+  <link rel="stylesheet" href="motion.css">
+  <script src="../config.js" defer></script>
+  <script src="../models.js" defer></script>
+  <script src="../metrics.js" defer></script>
+  <script src="../questions.js" defer></script>
+  <script src="catalog.js" defer></script>
+  <script src="motion.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+      <symbol id="compare" viewBox="0 0 24 24">
+        <path d="M8 4v16M16 4v16M1 12h4m14 0h4M3 10l-2 2 2 2m18-4 2 2-2 2"/>
+      </symbol>
+    </defs>
+  </svg>
+  <header class="bar">
+    <div class="dock">
+      <a class="brand" href="#top" aria-label="KOLUNDROV, в начало страницы">
+        <img src="../assets/logo.png" width="450" height="121" alt="KOLUNDROV">
+      </a>
+      <nav id="menu" class="mono" aria-label="Разделы">
+        <a href="#models">Модели</a>
+        <button data-compare>Сравнение</button>
+        <a href="#features">В деталях</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+    </div>
+    <button class="pill ask" data-ask="">
+      Задать вопрос
+      <span class="circle"><svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg></span>
+    </button>
+    <button class="menu-toggle" aria-label="Меню" aria-controls="menu" aria-expanded="false">
+      <i></i><i></i><i></i><i></i>
+    </button>
+  </header>
+  <main>
+    <section class="cover" id="top" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title"><span data-ink>Складные</span><br><span data-ink>мангалы</span><svg class="heat" aria-hidden="true" viewBox="0 0 65 58">
+          <path pathLength="1" d="M10 49C-2 33 24 26 12 10"/>
+          <path pathLength="1" d="M30 54C15 35 48 24 33 4"/>
+          <path pathLength="1" d="M51 49C39 33 65 26 53 10"/>
+        </svg></h1>
+        <p>Три модели для выездов на&nbsp;природу.<br>Из кейса в&nbsp;мангал за&nbsp;<span data-assembly></span>.</p>
+      </div>
+      <a href="#models" class="explore mono">
+        <span class="circle"><svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        Смотреть модели
+      </a>
+      <div class="collage">
+        <div class="terrain" aria-hidden="true"></div>
+        <div class="scene ridge"><img src="images/ridge.webp" alt="" width="940" height="1175"></div>
+        <div class="scene skewers"><img src="images/skewers.webp" alt="" width="740" height="925"></div>
+        <div class="scene fire">
+          <img src="images/fire.webp" alt="Складной мангал на каменистом берегу озера" width="1040" height="1300" fetchpriority="high">
+        </div>
+        <button class="caption" data-select="A">
+          <span><strong></strong><span class="type mono"></span></span>
+          <span class="circle"><svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </button>
+      </div>
+    </section>
+    <section class="catalog" id="models" aria-labelledby="catalog-title" tabindex="-1">
+      <div class="section-head" data-reveal>
+        <div class="eyebrow mono"><span>(01)</span> Модели</div>
+        <h2 id="catalog-title" data-ink>Выберите свой мангал</h2>
+        <div class="views" role="group" aria-label="Фотографии всех моделей"></div>
+      </div>
+      <div class="products wrap"></div>
+      <button class="pill compare" data-compare data-reveal>
+        Сравнить модели
+        <svg aria-hidden="true"><use href="#compare"/></svg>
+      </button>
+    </section>
+    <section class="features" id="features" aria-labelledby="features-title">
+      <div class="section-head" data-reveal>
+        <div class="eyebrow mono"><span>(02)</span> В деталях</div>
+        <h2 id="features-title" data-ink>От кейса до мангала</h2>
+      </div>
+      <div class="story wrap">
+        <div class="frames" aria-hidden="true">
+          <div class="frame"><img alt="" loading="lazy"></div>
+          <div class="frame"><img alt="" loading="lazy"></div>
+          <div class="frame"><img alt="" loading="lazy"></div>
+          <div class="progress"><i></i></div>
+        </div>
+        <div class="facts">
+          <div class="fact" data-reveal>
+            <div class="value"><span data-number="thickness"></span> см</div>
+            <h3>Толщина сложенного «Складня»</h3>
+            <p>Плоский кейс можно уложить на&nbsp;дно багажника. Сверху останется место для палатки и&nbsp;вещей.</p>
+            <button class="text-link" data-select="A" data-photo="packed">Складень <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <div class="fact" data-reveal>
+            <div class="value"><span data-number="time"></span> секунд</div>
+            <h3>Чтобы разложить мангал</h3>
+            <p>У&nbsp;«Дипломата» два положения ножек. Выберите высоту 50&nbsp;см, чтобы готовить сидя, или 78&nbsp;см, чтобы стоять у&nbsp;мангала.</p>
+            <button class="text-link" data-select="B">Дипломат <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <div class="fact" data-reveal>
+            <div class="value"><span data-number="capacity"></span> шампуров</div>
+            <h3>На всю компанию за один раз</h3>
+            <p>На длинной жаровне «Дипломата Профи» можно одновременно готовить шашлык и&nbsp;гарнир на&nbsp;сковороде.</p>
+            <button class="text-link" data-select="C" data-photo="cooking">Дипломат Профи <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <div data-reveal>
+          <div class="eyebrow mono"><span>(03)</span> Вопросы</div>
+          <h2 id="faq-title" data-ink>Перед поездкой</h2>
+        </div>
+        <button class="pill" data-ask="" data-reveal>Задать вопрос <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <div class="answers">
+        <details data-reveal>
+          <summary>Поместится ли мангал в&nbsp;багажник?</summary>
+          <p>Измерьте свободное место и ширину проёма багажника. В&nbsp;сравнении найдите строку «Для перевозки» и&nbsp;прибавьте к габаритам немного места для чехла.</p>
+          <button class="text-link" data-compare>Сравнить размеры <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </details>
+        <details data-reveal>
+          <summary>Можно ли готовить сидя?</summary>
+          <p>Да, у «Складня» и «Дипломата» можно установить ножки в&nbsp;нижнее положение. У&nbsp;«Дипломата Профи» высота фиксированная.</p>
+        </details>
+        <details data-reveal>
+          <summary>Что входит в комплект?</summary>
+          <p data-included></p>
+        </details>
+        <details data-reveal>
+          <summary>Шампуры входят в комплект?</summary>
+          <p data-optional></p>
+        </details>
+        <details data-reveal>
+          <summary>Из какой стали сделаны мангалы?</summary>
+          <p data-material></p>
+        </details>
+      </div>
+    </section>
+    <div class="outro">
+      <div class="panorama wrap" data-reveal>
+        <img loading="lazy" src="../assets/hero.webp" width="1920" height="1072" alt="Пикник с мангалом у горного озера на закате">
+        <h2 data-ink>Какой взять с собой?</h2>
+        <button class="pill" data-compare>Сравнить модели <svg aria-hidden="true"><use href="#compare"/></svg></button>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <img src="../assets/logo.png" alt="KOLUNDROV" width="450" height="121">
+    <span>Заказ оформляется в магазине производителя</span>
+    <a href="#top" class="mono">Наверх <span class="circle"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  </footer>
+  <dialog id="comparison" class="panel" aria-labelledby="compare-title">
+    <div class="panel-head">
+      <h2 id="compare-title">Сравнение моделей</h2>
+      <button class="close circle" aria-label="Закрыть сравнение" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <div class="panel-content"></div>
+  </dialog>
+  <dialog id="details" class="panel" aria-labelledby="details-title">
+    <div class="panel-head">
+      <h2 id="details-title"></h2>
+      <button class="close circle" aria-label="Закрыть карточку" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <div class="panel-content">
+      <div class="detail-gallery">
+        <div class="stage"><img class="photo" alt=""></div>
+        <div class="views" role="group" aria-label="Фотографии модели"></div>
+      </div>
+      <div class="description"></div>
+    </div>
+    <div class="purchase">
+      <a class="pill" data-buy target="_blank" rel="noopener">Купить в магазине <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <button class="pill" data-ask="">Задать вопрос</button>
+    </div>
+  </dialog>
+</body>
+</html>
