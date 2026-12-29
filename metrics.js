@@ -4,7 +4,7 @@
   const config = window.KConfig || {};
   const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'yclid'];
   const query = new URLSearchParams(location.search);
-  const storageKey = 'kolundrov:tags';
+  const storageKey = 'kostrov:tags';
   function readTags(params) {
     const result = {};
     for (const key of keys) {
@@ -51,7 +51,7 @@
     }
     const params = name === 'compare' ? { model_codes: codes.join(',') } : { model_code: code };
     if (config.inbox === false) {
-      window.dispatchEvent(new CustomEvent('kolundrov:goal', { detail: { name, params } }));
+      window.dispatchEvent(new CustomEvent('kostrov:goal', { detail: { name, params } }));
     } else {
       send('reachGoal', name, params);
     }
@@ -90,7 +90,7 @@
       </style>`;
     const summary = journal.querySelector('summary');
     const list = journal.querySelector('ol');
-    window.addEventListener('kolundrov:goal', ({ detail: { name, params } }) => {
+    window.addEventListener('kostrov:goal', ({ detail: { name, params } }) => {
       const item = document.createElement('li');
       const model = document.createElement('b');
       model.textContent = params.model_code || params.model_codes;
@@ -140,7 +140,7 @@
   }
 
   function configureConsent() {
-    const key = 'kolundrov:consent:' + config.counterId;
+    const key = 'kostrov:consent:' + config.counterId;
     const settings = document.createElement('button');
     settings.type = 'button';
     settings.className = 'k-settings';

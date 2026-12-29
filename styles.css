@@ -1,8 +1,8 @@
 @font-face {
-  font-family: "Kolundrov Display";
+  font-family: "Kostrov Display";
   font-weight: 700;
   font-display: swap;
-  src: url(assets/kolundrov-display.woff2) format("woff2");
+  src: url(assets/kostrov-display.woff2) format("woff2");
 }
 @font-face {
   font-family: "Bebas Neue";
@@ -42,7 +42,7 @@
   --line: #dcded9;
   --focus-color: #1375be;
   --text-face: "Bebas Neue", "Arial Narrow", sans-serif;
-  --heading-face: "Kolundrov Display", var(--text-face);
+  --heading-face: "Kostrov Display", var(--text-face);
   --input-face: Oswald, "Arial Narrow", sans-serif;
 }
 * { box-sizing: border-box; }

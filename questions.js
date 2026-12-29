@@ -8,7 +8,7 @@
         <div class="kq-choice"><img alt="" width="76" height="68" hidden>${modelField}</div>
         <p>Менеджер поможет выбрать мангал и уточнит комплектацию.</p>
         <div class="kq-channels">
-          <a class="kq-main"><strong>Написать на почту</strong><span>zakaz@kolundrov.ru</span></a>
+          <a class="kq-main"><strong>Написать на почту</strong><span>Отдел заказов</span></a>
           <a class="kq-call" href="tel:+78043330125"><strong>Позвонить</strong><span>8 804 333-01-25</span></a>
         </div>
         <p class="kq-hours">Ежедневно с 9:00 до 21:00</p>
@@ -20,7 +20,7 @@
   dialog.innerHTML = `
     <div class="kq-panel">
       <div class="kq-top">
-        <span>Менеджер KOLUNDROV</span>
+        <span>Менеджер KOSTROV</span>
         <button type="button" class="kq-close" aria-label="Закрыть">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="m6 6 12 12M18 6 6 18"/>
@@ -72,7 +72,7 @@
     const script = document.currentScript?.src
     function selectModel() {
       const item = window.MODELS[model.selectedIndex]
-      const subject = 'Вопрос о мангале KOLUNDROV «' + item.name + '»'
+      const subject = 'Вопрос о мангале KOSTROV «' + item.name + '»'
       mail.href = 'mailto:zakaz@kolundrov.ru?subject=' + encodeURIComponent(subject)
       const photo = item.photos?.ready?.[0]
       image.hidden = !photo || !script
