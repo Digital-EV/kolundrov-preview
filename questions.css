@@ -1,6 +1,7 @@
 :root:has(#k-question[open]) { overflow: hidden; }
 
 #k-question {
+  --focus-color: #525b54;
   box-sizing: border-box;
   position: fixed;
   inset: 0;
@@ -91,12 +92,12 @@
   font-weight: 700;
 }
 
-#k-question :is(input[type=text], select, textarea) {
+#k-question :is(input:not([type=checkbox]), select, textarea) {
   width: 100%;
   min-height: 48px;
   display: block;
   margin: 6px 0 0;
-  border: 1px solid #d5d5cf;
+  border: 1px solid var(--field-border, #d5d5cf);
   border-radius: 12px;
   padding: 11px 12px;
   font: 400 18px/1.35 var(--text-face);
@@ -105,7 +106,7 @@
 }
 
 /* Keep case visible in addresses and messages typed by the visitor. */
-#k-question :is(input[type=text], textarea) {
+#k-question :is(input:not([type=checkbox]), textarea) {
   font: 400 16px/1.45 var(--input-face);
 }
 #k-question textarea { resize: vertical; }
@@ -119,7 +120,6 @@
   font-weight: 700;
 }
 
-#k-question :is(button, input, textarea, select, a):focus-visible { outline: 3px solid #191b19; outline-offset: 2px; }
 #k-question .kq-contacts { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
 #k-question .kq-choice { display: flex; align-items: center; gap: 14px; }
 #k-question .kq-choice img { width: 22%; object-fit: contain; mix-blend-mode: multiply; }
@@ -154,7 +154,7 @@ footer .shop-links a:hover { color: var(--leaf, #b73d0b); }
 #k-question .kq-consent { display: flex; align-items: flex-start; gap: 10px; font-size: 16px; font-weight: 400; }
 #k-question .kq-consent a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 #k-question input[type=checkbox] { width: 21px; height: 21px; margin: 1px 0 0; flex-shrink: 0; accent-color: #191b19; }
-#k-question [aria-invalid=true] { border-color: #9c2b10; }
+#k-question [aria-invalid=true] { --field-border: #9c2b10; }
 #k-question #kq-error { color: #9c2b10; font-weight: 700; }
 #k-question button:disabled { opacity: .7; cursor: progress; }
 

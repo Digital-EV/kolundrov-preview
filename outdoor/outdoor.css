@@ -25,6 +25,7 @@
   --paper: #f7f5ed;
   --ink: #172f25;
   --leaf: #195638;
+  --focus-color: #b7410e;
   --muted: #475e53;
   --line: #173b2c36;
   --wash: #bddbc6;
@@ -56,7 +57,6 @@ svg {
 }
 img { display: block; width: 100%; height: auto; }
 [hidden] { display: none !important; }
-:focus-visible { outline: 3px solid #cc4b12; outline-offset: 4px; }
 ::selection { background: var(--lime); color: var(--ink); }
 h1, h2, h3, .value, .caption strong {
   font: 700 1em/1.14 var(--heading-face);
@@ -182,7 +182,6 @@ article::before {
 .copy p:not(.highlights) { margin-top: 16px; font-size: clamp(19px, 1.45vw, 25px); line-height: 1.3; min-height: 3.9em; }
 .copy button { margin-top: 22px; width: 100%; min-height: 48px; padding-block: 10px; }
 .copy button::before { content: ""; position: absolute; inset: 0; }
-article:focus-within { outline: 3px solid var(--leaf); outline-offset: 3px; }
 .catalog[data-view=cooking] article { color: white; background: var(--ink); }
 .catalog:not([data-view=cooking]) article::before { display: none; }
 .catalog:not([data-view=cooking]) article { flex-direction: column; justify-content: space-between; }

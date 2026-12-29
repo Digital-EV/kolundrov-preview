@@ -40,6 +40,7 @@
   --muted: #595b58;
   --stone: #f4f4f2;
   --line: #dcded9;
+  --focus-color: #1375be;
   --text-face: "Bebas Neue", "Arial Narrow", sans-serif;
   --heading-face: "Kolundrov Display", var(--text-face);
   --input-face: Oswald, "Arial Narrow", sans-serif;
@@ -63,8 +64,7 @@ a { text-decoration: none; }
 button { background: none; border: 0; padding: 0; }
 img { display: block; max-width: 100%; height: auto; }
 svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-:focus-visible { outline: 3px solid #1375be; outline-offset: 4px; }
-.hero :focus-visible { outline-color: white; }
+.hero { --focus-color: white; }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 {
   font: 700 clamp(38px, 3.6vw, 60px)/1.16 var(--heading-face);
