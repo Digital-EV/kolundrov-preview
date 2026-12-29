@@ -92,7 +92,7 @@
   font-weight: 700;
 }
 
-#k-question :is(input:not([type=checkbox]), select, textarea) {
+#k-question :is(input:not([type=checkbox]), textarea), #k-question select {
   width: 100%;
   min-height: 48px;
   display: block;
@@ -100,15 +100,97 @@
   border: 1px solid var(--field-border, #d5d5cf);
   border-radius: 12px;
   padding: 11px 12px;
-  font: 400 18px/1.35 var(--text-face);
+  font: 400 16px/1.45 var(--input-face);
   color: #191b19;
   background: white;
 }
 
-/* Keep case visible in addresses and messages typed by the visitor. */
-#k-question :is(input:not([type=checkbox]), textarea) {
-  font: 400 16px/1.45 var(--input-face);
+#k-question select {
+  --menu-bg: var(--stone, #f4f4f2);
+  --menu-line: transparent;
+  --menu-radius: 12px;
+  --item-radius: 9px;
+  --item-bg: white;
+  --item-shadow: 0 1px 5px #1618111a;
+  min-width: 0;
+  padding-inline: 16px 19px;
+  border-radius: var(--menu-radius);
+  border-color: var(--field-border, var(--menu-line));
+  background: var(--menu-bg);
+  color: var(--ink, #191b19);
+  font: 700 19px/1.25 var(--text-face);
+  cursor: pointer;
 }
+
+@supports not (appearance: base-select) {
+  #k-question select:open { appearance: none; }
+}
+
+/* The native picker stays above the dialog and handles dismissal and keys. */
+@supports (appearance: base-select) {
+  #k-question select, #k-question select::picker(select) { appearance: base-select; }
+  #k-question select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow-wrap: anywhere;
+  }
+  #k-question select::picker-icon {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  #k-question select:open::picker-icon { display: none; }
+  #k-question select::picker(select) {
+    box-sizing: border-box;
+    width: anchor-size(width);
+    margin-block: 6px;
+    padding: 4px;
+    border: 1px solid var(--menu-line);
+    border-radius: var(--menu-radius);
+    background: var(--menu-bg);
+    box-shadow: 0 8px 24px #16221824, 0 1px 4px #1622180d;
+    overscroll-behavior: contain;
+  }
+  #k-question option {
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: var(--item-radius);
+    background: transparent;
+    color: var(--muted, #595b58);
+    font: 400 19px/1.25 var(--text-face);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  @media (forced-colors: none) {
+    #k-question option::checkmark { display: none; }
+  }
+  #k-question option:is(:hover, :focus-visible) { background: #ffffff8c; color: var(--ink); }
+  #k-question option:focus-visible { outline-offset: -2px; }
+  #k-question option:checked {
+    color: var(--ink);
+    font-weight: 700;
+    background: var(--item-bg);
+    box-shadow: var(--item-shadow);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #k-question select::picker(select) {
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity .18s ease, transform .22s ease, display .22s allow-discrete, overlay .22s allow-discrete;
+    }
+    #k-question select:open::picker(select) { opacity: 1; transform: translateY(0); }
+    @starting-style {
+      #k-question select:open::picker(select) { opacity: 0; transform: translateY(-6px); }
+    }
+  }
+}
+
 #k-question textarea { resize: vertical; }
 #k-question .kq-main {
   gap: 12px;

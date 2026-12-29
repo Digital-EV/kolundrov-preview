@@ -294,7 +294,14 @@ tbody th { text-align: left; padding-left: 0; color: var(--muted); font-weight: 
 #k-question .kq-call { border: 1px solid var(--line); border-radius: 50px; background: rgb(189 219 198 / .35); }
 #k-question .kq-channels a:hover { background: var(--glass-hover); border-color: var(--leaf); filter: none; }
 #k-question .kq-back { color: var(--leaf); }
-#k-question select { cursor: pointer; }
+#k-question select {
+  --menu-bg: #e3ecdf;
+  --menu-line: var(--line);
+  --menu-radius: 26px;
+  --item-radius: 22px;
+  --item-bg: var(--glass);
+  --item-shadow: inset 0 0 0 1px #173b2c63;
+}
 #k-question :is(input[type=text], textarea) { font-size: 18px; }
 #k-question .kq-consent a { color: var(--leaf); font-weight: 700; }
 footer .k-settings, body .k-journal, body .k-journal li { font-family: var(--text-face); }

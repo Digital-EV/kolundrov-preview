@@ -7,11 +7,12 @@
   outline-offset: 2px;
 }
 
-/* Chrome also matches :focus-visible on a clicked select or text field.
-   Tint the existing border instead of drawing a second one. */
+/* Editable fields can match :focus-visible even after a pointer click. */
 @media (forced-colors: none) {
   :where(select, textarea, input:not([type=checkbox], [type=radio], [type=file])):focus-visible {
-    --field-border: #69736c;
     outline: none;
+  }
+  :where(html:not(.pointer-focus)) :where(select, textarea, input):focus-visible {
+    --field-border: #69736c;
   }
 }
