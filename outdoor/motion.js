@@ -51,20 +51,21 @@
     const label = document.createElement('span')
     label.className = 'reader'
     label.textContent = text
-    field.replaceChildren(label)
+    const visual = document.createElement('span')
+    visual.setAttribute('aria-hidden', 'true')
+    field.replaceChildren(label, visual)
     for (const [index, character] of [...text].entries()) {
       if (!/\d/.test(character)) {
-        field.append(character)
+        visual.append(character)
         continue
       }
       const window = document.createElement('span')
       window.className = 'digit'
-      window.setAttribute('aria-hidden', 'true')
       const wheel = document.createElement('span')
       wheel.textContent = Array.from({ length: 9 }, (_, i) => (Number(character) + i + 2) % 10).join('\n')
       wheel.style.setProperty('--i', index)
       window.append(wheel)
-      field.append(window)
+      visual.append(window)
     }
   }
 

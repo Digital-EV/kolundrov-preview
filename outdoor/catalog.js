@@ -7,6 +7,12 @@
   const comparison = $('#comparison')
   const details = $('#details')
   const views = { ready: 'В сборе', cooking: 'В работе', packed: 'Для перевозки' }
+  const photoPath = file => file.startsWith('/media/') ? file : '../assets/' + file
+  const plural = new Intl.PluralRules('ru')
+  const highlights = model => {
+    const unit = plural.select(model.capacity) === 'one' ? 'шампура' : 'шампуров'
+    return `До ${model.capacity} ${unit} · ${model.weight}`
+  }
   const specs = [
     ['Шампуров', model => 'до ' + model.capacity],
     ['Вес', model => model.weight],
@@ -23,28 +29,51 @@
     `<div><dt>${label}</dt><dd>${encode(value)}</dd></div>`).join('')
   const kitHtml = `<dl class="kit">${list(kit)}</dl>`
 
-  if (window.KConfig?.demo !== false) {
+  if (window.KConfig?.inbox !== true) {
     const robots = document.createElement('meta')
     robots.name = 'robots'
     robots.content = 'noindex'
     document.head.append(robots)
   }
 
-  const [first, , last] = models
+  const [first, middle, last] = models
   $('[data-assembly]').textContent = series.assemblyTime
+  for (const node of document.querySelectorAll('[data-copy]')) {
+    const value = window.PAGE_CONTENT?.[node.dataset.copy]
+    if (value) node.textContent = value
+  }
   $('.caption strong').textContent = first.name
-  $('.caption .type').textContent = `До ${first.capacity} шампуров · ${first.weight}`
+  $('.caption .type').textContent = highlights(first)
   $('.caption').setAttribute('aria-label', `Открыть модель ${first.name}`)
   $('[data-included]').textContent = series.included + '.'
   $('[data-optional]').textContent = series.optional + ' продаются отдельно. На фото в работе показаны и дополнительные аксессуары.'
   $('[data-material]').textContent = series.material + '. Это исполнение у всех трёх представленных моделей.'
   $('[data-number="thickness"]').textContent = first.packed.split('×').at(-1).trim()
-  $('[data-number="time"]').textContent = series.assemblyTime.split(' ')[0]
-  $('[data-number="capacity"]').textContent = last.capacity
+  $('[data-number="time"]').textContent = series.assemblyTime
+  const unit = { one: 'шампур', few: 'шампура', many: 'шампуров' }[plural.select(last.capacity)]
+  $('[data-number="capacity"]').textContent = last.capacity + ' ' + unit
+  $('[data-case-name]').textContent = first.name
+  $('[data-grill-name]').textContent = last.name
+
+  // Catalogue dimensions are length × width × height, with a second height for adjustable legs.
+  const heights = models.map(model => model.size.split('×').at(-1).trim().split(/\s+или\s+/i)
+    .sort((a, b) => Number(a.replace(',', '.')) - Number(b.replace(',', '.')))
+    .map(height => height + '\u00a0см'))
+  const [low, high] = heights[1]
+  $('[data-legs]').textContent = high
+    ? `У модели «${middle.name}» два положения ножек. Выберите высоту ${low}, чтобы готовить сидя, или ${high}, чтобы стоять у мангала.`
+    : `У модели «${middle.name}» высота фиксированная. В сборе она составляет ${low}.`
+  const advice = heights.some(values => values.length > 1)
+    ? 'Чтобы готовить сидя, установите ножки в нижнее положение.'
+    : 'У всех трёх моделей высота фиксированная.'
+  $('[data-heights]').textContent = advice + ' ' + models.map((model, index) => {
+    const values = heights[index]
+    return `«${model.name}» — ${values.join(' или ')}${values.length === 1 ? ' (без регулировки)' : ''}.`
+  }).join(' ')
   const frames = document.querySelectorAll('.frame img')
   document.querySelectorAll('.fact button').forEach((button, index) => {
     const model = models.find(item => item.code === button.dataset.select)
-    frames[index].src = '../assets/' + model.photos[button.dataset.photo || 'ready'][0]
+    frames[index].src = photoPath(model.photos[button.dataset.photo || 'ready'][0])
     button.textContent = model.name
   })
 
@@ -54,7 +83,7 @@
       <div class="stage"><img class="photo" loading="lazy" alt=""></div>
       <div class="copy">
         <h3 id="model-${model.code}">${encode(model.name)}</h3>
-        <p class="highlights">До ${encode(model.capacity)} шампуров · ${encode(model.weight)}</p>
+        <p class="highlights">${encode(highlights(model))}</p>
         <p>${encode(model.summary)}</p>
         <button class="pill" data-select="${model.code}" aria-label="Подробнее о модели ${encode(model.name)}">Подробнее</button>
       </div>
@@ -76,7 +105,7 @@
         const model = items[index]
         const [file, alt] = model.photos[view]
         photo.alt = alt + ' — ' + model.name
-        photo.src = '../assets/' + file
+        photo.src = photoPath(file)
       })
     }
     controls.addEventListener('click', event => {

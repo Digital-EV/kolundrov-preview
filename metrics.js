@@ -39,7 +39,7 @@
     }
   }
   function goal(name, code, id) {
-    if (!config.demo && !enabled) return;
+    if (config.inbox !== false && !enabled) return;
     if (name !== 'compare' && !codes.includes(code)) return;
     if (name === 'lead_success') {
       if (!id || confirmed.has(id)) return;
@@ -50,7 +50,7 @@
       last = { name, code, time };
     }
     const params = name === 'compare' ? { model_codes: codes.join(',') } : { model_code: code };
-    if (config.demo) {
+    if (config.inbox === false) {
       window.dispatchEvent(new CustomEvent('kolundrov:goal', { detail: { name, params } }));
     } else {
       send('reachGoal', name, params);
@@ -202,8 +202,8 @@
     });
   }
 
-  if (config.demo && query.get('debug') === '1') showJournal();
-  if (config.demo === false && Number.isSafeInteger(config.counterId) &&
+  if (config.inbox === false && query.get('debug') === '1') showJournal();
+  if (config.inbox === true && Number.isSafeInteger(config.counterId) &&
       config.counterId > 0 && config.privacyUrl?.startsWith('https://')) configureConsent();
 
   window.KMetrics = {

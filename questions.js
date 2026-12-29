@@ -1,14 +1,26 @@
 (() => {
   'use strict'
 
-  const demo = window.KConfig?.demo !== false
+  const inbox = window.KConfig?.inbox === true
+  const modelField = '<label>Модель<select name="model_code" required></select></label>'
+  const contacts = `
+      <div class="kq-contacts">
+        <div class="kq-choice"><img alt="" width="76" height="68" hidden>${modelField}</div>
+        <p>Менеджер поможет выбрать мангал и уточнит комплектацию.</p>
+        <div class="kq-channels">
+          <a class="kq-main"><strong>Написать на почту</strong><span>zakaz@kolundrov.ru</span></a>
+          <a class="kq-call" href="tel:+78043330125"><strong>Позвонить</strong><span>8 804 333-01-25</span></a>
+        </div>
+        <p class="kq-hours">Ежедневно с 9:00 до 21:00</p>
+        <button class="kq-back" type="button" data-show-models>Вернуться к моделям</button>
+      </div>`
   const dialog = document.createElement('dialog')
   dialog.id = 'k-question'
   dialog.setAttribute('aria-labelledby', 'k-question-title')
   dialog.innerHTML = `
     <div class="kq-panel">
       <div class="kq-top">
-        <span>${demo ? 'Без отправки' : 'Менеджер KOLUNDROV'}</span>
+        <span>Менеджер KOLUNDROV</span>
         <button type="button" class="kq-close" aria-label="Закрыть">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="m6 6 12 12M18 6 6 18"/>
@@ -16,9 +28,10 @@
         </button>
       </div>
       <h2 id="k-question-title" tabindex="-1" autofocus>Задать вопрос</h2>
+      ${inbox ? `
       <form method="dialog" autocomplete="off" class="ym-disable-keys" novalidate>
-        <p>${demo ? 'Посмотрите, как менеджер увидит вопрос. Используйте только тестовые данные.' : 'Укажите, куда вам ответить.'}</p>
-        <label>Модель<select name="model_code" required></select></label>
+        <p>Укажите, куда вам ответить.</p>
+        ${modelField}
         <label>Телефон или почта
           <input name="contact" type="text" class="ym-disable-keys" maxlength="254" placeholder="+7 (___) ___-__-__ или email" autocapitalize="off" spellcheck="false" required>
         </label>
@@ -31,36 +44,59 @@
         </label>
         <p role="alert" id="kq-error" hidden></p>
         <button class="kq-main" type="submit">
-          <span>${demo ? 'Показать пример' : 'Отправить вопрос'}</span>
+          <span>Отправить вопрос</span>
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M3 12h17m-7-7 7 7-7 7"/>
           </svg>
         </button>
       </form>
       <div class="kq-result" hidden>
-        <p>${demo ? 'Это имитация отправки. Вопрос показан только здесь, менеджер его не получил.' : 'Менеджер получил ваш вопрос и ответит по указанному телефону или почте.'}</p>
-        <div class="kq-preview">
-          <strong></strong><p></p><span></span>
-        </div>
+        <p>Менеджер получил ваш вопрос и ответит по указанному телефону или почте.</p>
         <button class="kq-main" type="button" data-show-models>Вернуться к моделям</button>
-      </div>
+      </div>` : contacts}
     </div>`
   document.body.append(dialog)
   const find = selector => dialog.querySelector(selector)
+  const model = find('select')
+  for (const item of window.MODELS) model.add(new Option(item.name, item.code))
+  const close = () => dialog.close()
+  find('.kq-close').addEventListener('click', close)
+  find('[data-show-models]').addEventListener('click', close)
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) close()
+  })
+
+  if (!inbox) {
+    const mail = find('.kq-main')
+    const image = find('.kq-choice img')
+    const script = document.currentScript?.src
+    function selectModel() {
+      const item = window.MODELS[model.selectedIndex]
+      const subject = 'Вопрос о мангале KOLUNDROV «' + item.name + '»'
+      mail.href = 'mailto:zakaz@kolundrov.ru?subject=' + encodeURIComponent(subject)
+      const photo = item.photos?.ready?.[0]
+      image.hidden = !photo || !script
+      if (!image.hidden) image.src = new URL('assets/' + photo, script).href
+    }
+    model.addEventListener('change', selectModel)
+    document.addEventListener('click', event => {
+      const ask = event.target.closest('[data-ask]')
+      if (!ask || dialog.open) return
+      model.value = ask.dataset.ask || window.MODELS[0].code
+      selectModel()
+      dialog.showModal()
+      dialog.scrollTop = 0
+    })
+    return
+  }
+
   const title = find('h2')
   const form = find('form')
   const result = find('.kq-result')
   const submit = find('[type=submit]')
   const errorMessage = find('[role=alert]')
-  const { model_code: model, contact, question, consent } = form.elements
-  if (demo) {
-    find('.kq-consent').hidden = true
-    consent.disabled = true
-  } else {
-    find('.kq-consent a').href = window.KConfig.privacyUrl
-    find('.kq-preview').hidden = true
-  }
-  for (const item of window.MODELS) model.add(new Option(item.code + ' · ' + item.name, item.code))
+  const { contact, question, consent } = form.elements
+  find('.kq-consent a').href = window.KConfig.privacyUrl
 
   // Keep unconfirmed requests on this page only. General enquiries resume the latest one.
   const pending = new Map()
@@ -79,22 +115,12 @@
       contact.value = draft.contact
       question.value = draft.question
       consent.checked = draft.consent
-    } else if (demo) {
-      contact.readOnly = true
-      contact.value = 'buyer@example.org'
-      question.value = 'Сколько места займёт мангал в багажнике?'
     }
     title.textContent = 'Задать вопрос'
     form.hidden = false
     result.hidden = true
     dialog.showModal()
     dialog.scrollTop = 0
-  })
-  const close = () => dialog.close()
-  find('.kq-close').addEventListener('click', close)
-  find('.kq-result button').addEventListener('click', close)
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog) close()
   })
 
   function clearError() {
@@ -148,47 +174,36 @@
     }
   }
 
-  let examples = 0
   form.addEventListener('submit', async event => {
     event.preventDefault()
     if (form.hidden || submit.disabled) return
     clearError()
     if (!contact.value.trim()) return showError('contact')
     if (!question.value.trim()) return showError('question')
-    if (!demo && !consent.checked) return showError('consent')
+    if (!consent.checked) return showError('consent')
     const code = model.value
-    let id
-    if (demo) {
-      id = 'demo-' + ++examples
-      title.textContent = 'Пример вопроса'
-      find('.kq-preview strong').textContent = model.selectedOptions[0].text
-      find('.kq-preview p').textContent = question.value.trim()
-      find('.kq-preview span').textContent = contact.value
-    } else {
-      const address = contact.value.trim()
-      const text = question.value.trim()
-      let retry = pending.get(code)
-      if (!retry || retry.contact !== address || retry.question !== text) {
-        let tags = {}
-        try { tags = window.KMetrics?.tags() ?? {} } catch {}
-        retry = {
-          id: crypto.randomUUID(), model_code: code, contact: address,
-          question: text, consent: consent.checked, tags
-        }
+    const address = contact.value.trim()
+    const text = question.value.trim()
+    let retry = pending.get(code)
+    if (!retry || retry.contact !== address || retry.question !== text) {
+      let tags = {}
+      try { tags = window.KMetrics?.tags() ?? {} } catch {}
+      retry = {
+        id: crypto.randomUUID(), model_code: code, contact: address,
+        question: text, consent: consent.checked, tags
       }
-      pending.delete(code)
-      pending.set(code, retry)
-      id = retry.id
-      const error = await deliver(retry)
-      if (error) return showError(error)
-      pending.delete(code)
-      title.textContent = 'Вопрос отправлен'
-      form.reset()
     }
+    pending.delete(code)
+    pending.set(code, retry)
+    const error = await deliver(retry)
+    if (error) return showError(error)
+    pending.delete(code)
+    title.textContent = 'Вопрос отправлен'
+    form.reset()
     form.hidden = true
     result.hidden = false
     title.focus()
     dialog.scrollTop = 0
-    try { window.KMetrics?.lead(code, id) } catch { /* Delivery remains valid. */ }
+    try { window.KMetrics?.lead(code, retry.id) } catch { /* Delivery remains valid. */ }
   })
 })()

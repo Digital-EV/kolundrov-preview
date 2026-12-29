@@ -1,1 +1,1 @@
-window.KConfig = { demo: true, counterId: 0, privacyUrl: '' };
+window.KConfig = { inbox: false, counterId: 0, privacyUrl: '' };

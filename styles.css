@@ -278,8 +278,7 @@ html:has(.panel[open]) { overflow: hidden; }
 .faq p { color: var(--muted); margin-bottom: 24px; max-width: 58ch; }
 .faq .action { align-self: start; }
 footer { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; color: var(--muted); padding-block: 32px; }
-footer a { margin-right: auto; }
-#demo { font-size: 17px; }
+footer > a { margin-right: auto; }
 @media (max-width: 1000px) {
   .faq .shell { display: flex; flex-direction: column; }
 }

@@ -1,9 +1,7 @@
 (() => {
   const models = window.MODELS;
   const views = { ready: 'В сборе', cooking: 'В работе', packed: 'Для перевозки' };
-  const demo = window.KConfig?.demo !== false;
-  document.querySelector('#demo').hidden = !demo;
-  if (demo) {
+  if (window.KConfig?.inbox !== true) {
     const robots = document.createElement('meta');
     robots.name = 'robots';
     robots.content = 'noindex';
@@ -41,7 +39,7 @@
       photos.forEach((image, index) => {
         const model = items[index];
         const [file, description] = model.photos[view];
-        image.src = 'assets/' + file;
+        image.src = file.startsWith('/media/') ? file : 'assets/' + file;
         image.alt = `${description} — ${model.name}`;
         image.dataset.view = view;
       });
@@ -83,6 +81,10 @@
 
   const series = window.GRILL_SERIES;
   document.querySelector('#assembly').textContent = series.assemblyTime;
+  for (const node of document.querySelectorAll('[data-copy]')) {
+    const value = window.PAGE_CONTENT?.[node.dataset.copy];
+    if (value) node.textContent = value;
+  }
   document.querySelector('#accessories').textContent = `${series.optional} продаются отдельно. На фото в работе показаны дополнительные аксессуары.`;
   document.querySelector('#material').textContent = `${series.material}. В сравнении представлены три модели в этом исполнении.`;
   const specs = [

@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5ed">
   <title>Складные мангалы KOLUNDROV — на природу</title>
-  <meta name="description" content="Складень, Дипломат или Дипломат Профи? Посмотрите мангалы KOLUNDROV в работе и сравните их по вместимости, весу и размеру в сложенном виде.">
+  <meta name="description" content="Посмотрите три складных мангала KOLUNDROV в работе и сравните их по вместимости, весу и размеру в сложенном виде.">
   <link rel="icon" href="../assets/favicon.webp" type="image/webp">
   <link rel="preload" href="images/fire.webp" as="image">
-  <link rel="stylesheet" href="../questions.css">
-  <link rel="stylesheet" href="outdoor.css?v=2">
+  <link rel="stylesheet" href="../questions.css?v=4">
+  <link rel="stylesheet" href="outdoor.css?v=4">
   <link rel="stylesheet" href="motion.css?v=2">
-  <script src="../config.js" defer></script>
+  <script src="../config.js?v=4" defer></script>
   <script src="../models.js" defer></script>
-  <script src="../metrics.js" defer></script>
-  <script src="../questions.js" defer></script>
-  <script src="catalog.js?v=2" defer></script>
-  <script src="motion.js" defer></script>
+  <script src="../metrics.js?v=4" defer></script>
+  <script src="../questions.js?v=4" defer></script>
+  <script src="catalog.js?v=4" defer></script>
+  <script src="motion.js?v=4" defer></script>
 </head>
 <body>
   <header class="bar">
@@ -42,7 +42,7 @@
           <path pathLength="1" d="M30 54C15 35 48 24 33 4"/>
           <path pathLength="1" d="M51 49C39 33 65 26 53 10"/>
         </svg></h1>
-        <p>Три модели для выездов на&nbsp;природу.<br>Из кейса в&nbsp;мангал за&nbsp;<span data-assembly></span>.</p>
+        <p data-copy="intro">Три модели для выездов на&nbsp;природу.<br>Из кейса в&nbsp;мангал за&nbsp;<span data-assembly></span>.</p>
       </div>
       <a href="#models" class="pill explore">Смотреть модели</a>
       <div class="collage">
@@ -79,21 +79,21 @@
         <div class="facts">
           <div class="fact" data-reveal>
             <div class="value"><span data-number="thickness"></span> см</div>
-            <h3>Толщина сложенного «Складня»</h3>
+            <h3>Толщина кейса модели «<span data-case-name></span>»</h3>
             <p>Плоский кейс можно уложить на&nbsp;дно багажника. Сверху останется место для палатки и&nbsp;вещей.</p>
-            <button class="pill" data-select="A" data-photo="packed">Складень</button>
+            <button class="pill" data-select="A" data-photo="packed"></button>
           </div>
           <div class="fact" data-reveal>
-            <div class="value"><span data-number="time"></span> секунд</div>
+            <div class="value"><span data-number="time"></span></div>
             <h3>Чтобы разложить мангал</h3>
-            <p>У&nbsp;«Дипломата» два положения ножек. Выберите высоту 50&nbsp;см, чтобы готовить сидя, или 78&nbsp;см, чтобы стоять у&nbsp;мангала.</p>
-            <button class="pill" data-select="B">Дипломат</button>
+            <p data-legs></p>
+            <button class="pill" data-select="B"></button>
           </div>
           <div class="fact" data-reveal>
-            <div class="value"><span data-number="capacity"></span> шампуров</div>
+            <div class="value"><span data-number="capacity"></span></div>
             <h3>На всю компанию за один раз</h3>
-            <p>На длинной жаровне «Дипломата Профи» можно одновременно готовить шашлык и&nbsp;гарнир на&nbsp;сковороде.</p>
-            <button class="pill" data-select="C" data-photo="cooking">Дипломат Профи</button>
+            <p>На жаровне модели «<span data-grill-name></span>» можно одновременно готовить шашлык и&nbsp;гарнир на&nbsp;сковороде.</p>
+            <button class="pill" data-select="C" data-photo="cooking"></button>
           </div>
         </div>
       </div>
@@ -106,12 +106,12 @@
       <div class="answers">
         <details data-reveal>
           <summary>Поместится ли мангал в&nbsp;багажник?</summary>
-          <p>Измерьте свободное место и ширину проёма багажника. В&nbsp;сравнении найдите строку «Для перевозки» и&nbsp;прибавьте к габаритам немного места для чехла.</p>
+          <p data-copy="trunk">Измерьте свободное место и ширину проёма багажника. В&nbsp;сравнении найдите строку «Для перевозки» и&nbsp;прибавьте к габаритам немного места для чехла.</p>
           <button class="pill" data-compare>Сравнить размеры</button>
         </details>
         <details data-reveal>
           <summary>Можно ли готовить сидя?</summary>
-          <p>Да, у «Складня» и «Дипломата» можно установить ножки в&nbsp;нижнее положение. У&nbsp;«Дипломата Профи» высота фиксированная.</p>
+          <p data-heights></p>
         </details>
         <details data-reveal>
           <summary>Что входит в комплект?</summary>
@@ -137,7 +137,11 @@
   </main>
   <footer>
     <img src="../assets/logo.png" alt="KOLUNDROV" width="450" height="121">
-    <span>Заказ оформляется в магазине производителя</span>
+    <div class="shop-links">
+      <a href="https://kolundrov.ru/payment-shipping/" target="_blank" rel="noopener">Оплата и доставка</a>
+      <a href="https://kolundrov.ru/contacts/" target="_blank" rel="noopener">Контакты</a>
+      <a href="tel:+78043330125">8 804 333-01-25</a>
+    </div>
     <a href="#top" class="pill">Наверх</a>
   </footer>
   <dialog id="comparison" class="panel" aria-labelledby="compare-title">

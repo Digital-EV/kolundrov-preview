@@ -105,10 +105,9 @@
 }
 
 /* Keep case visible in addresses and messages typed by the visitor. */
-#k-question :is(input[type=text], textarea), #k-question .kq-preview :is(p, span) {
+#k-question :is(input[type=text], textarea) {
   font: 400 16px/1.45 var(--input-face);
 }
-#k-question input[readonly] { color: #64665e; background: #f3f2ed; }
 #k-question textarea { resize: vertical; }
 #k-question .kq-main {
   gap: 12px;
@@ -121,10 +120,30 @@
 }
 
 #k-question :is(button, input, textarea, select, a):focus-visible { outline: 3px solid #191b19; outline-offset: 2px; }
-#k-question .kq-preview { padding: 18px; display: grid; gap: 10px; background: #f3f2ed; border-radius: 14px; overflow-wrap: anywhere; }
+#k-question .kq-contacts { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+#k-question .kq-choice { display: flex; align-items: center; gap: 14px; }
+#k-question .kq-choice img { width: 22%; object-fit: contain; mix-blend-mode: multiply; }
+#k-question .kq-choice label { flex: 1; min-width: 0; }
+#k-question .kq-channels { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#k-question .kq-channels a {
+  display: grid; place-content: center; gap: 3px; padding: 14px 6px; text-decoration: none;
+  text-align: center; line-height: 1.2; font-size: 20px; color: var(--ink, #191b19);
+}
+#k-question .kq-channels span { font-size: 17px; font-weight: 400; }
+#k-question .kq-call { background: #f0efe9; border-radius: 14px; }
+#k-question .kq-hours { text-align: center; font-size: 17px; margin-top: -6px; }
+#k-question .kq-back { border-top: 1px solid var(--line, #deded9); padding: 16px 0 0; min-height: 44px; font-weight: 700; }
+footer .shop-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(18px, 3vw, 44px); font-size: 18px; }
+footer .shop-links a { display: flex; align-items: center; min-height: 44px; }
+footer .shop-links a:last-child { color: var(--ink); font-size: 22px; font-weight: 700; }
+footer .shop-links a:hover { color: var(--leaf, #b73d0b); }
+@media (max-width: 379px) {
+  #k-question .kq-channels { grid-template-columns: 1fr; }
+  #k-question .kq-channels a { padding: 10px; }
+}
 
 @media (hover: hover) {
-  #k-question button:hover { filter: brightness(.95); }
+  #k-question button:hover, #k-question .kq-channels a:hover { filter: brightness(.95); }
 }
 
 @media (max-width: 480px) {
